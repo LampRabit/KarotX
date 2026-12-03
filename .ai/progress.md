@@ -4,6 +4,7 @@
 **Phase 5 done** (2026-11-24): ClickHouse, Neo4j, Memcached and DynamoDB, UI first. Released as `v0.2.0` (draft). Next: Phase 6 polish (more themes, website).
 
 ## Done
+- 2026-12-03 v0.2.1: key-file fallback. When the OS keychain is unavailable (Secret Service missing on WSL, servers, CI), `internal/secrets` keeps the state key, connection passwords and the password hash in `karotx.keys` (0600, JSON) next to the workspace; the keychain is still tried first, and a key in the file is found later even when a keychain appears. Checked in WSL without D-Bus (starts, reopens the workspace). Unit tests in `secrets_test.go`.
 - 2026-11-22 Services-file integration (contract: docs/services-file.md), generic since KarotX is public; LampRabit is the first user:
   - `--services <file>` (alias `--lamprabit`) polls the services file every second; databases show as managed connections in a sidebar group named after the file's `source` (default "Services"). They live in memory only (never in the .kxs or keychain), can't be edited or deleted, and unsupported types (ClickHouse, Neo4j, Memcached) or stopped ones are shown greyed with the reason.
   - The UI listens on `GET /api/connections/events` (server-sent events) and reloads the list on every change; tabs of removed databases close; a broken file keeps the last good list and shows a warning toast.

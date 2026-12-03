@@ -111,7 +111,7 @@ func (s *Store) load(data []byte) error {
 
 	enc, err := secrets.Get(keyName(s.fileID))
 	if errors.Is(err, secrets.ErrNotFound) {
-		return fmt.Errorf("the key for %s is not in this machine's keychain; the file was created on another machine or user account", s.path)
+		return fmt.Errorf("the key for %s is not in this machine's keychain or karotx.keys file; the file was created on another machine or user account", s.path)
 	}
 	if err != nil {
 		return err

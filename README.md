@@ -23,7 +23,7 @@ karotx --port 9000 --state ~/work.kxs --theme karot
 | `--no-open` | `false` | Don't open the browser on start |
 | `--services` | — | Services file to watch: databases another tool (e.g. LampRabit) lists there appear live ([docs](docs/services-file.md)). `--lamprabit` is an alias |
 
-The workspace file (`.kxs`) is encrypted with a key stored in your OS keychain. Database passwords are also kept in the keychain, never in the file.
+The workspace file (`.kxs`) is encrypted with a key stored in your OS keychain. Database passwords are also kept in the keychain, never in the file. Where the OS has no keychain (Linux without Secret Service: WSL, servers, CI runners), KarotX keeps these keys in `karotx.keys` next to the workspace file, readable only by you (mode 0600), and says so when it starts.
 
 **Password protection** is set once from **Settings → Security**. It's stored as an Argon2id hash in your OS keychain and applies to every workspace. For safety, it can only be set or changed from the computer running KarotX.
 

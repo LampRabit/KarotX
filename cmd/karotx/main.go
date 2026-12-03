@@ -18,6 +18,7 @@ import (
 
 	"github.com/lamprabit/karotx/internal/auth"
 	"github.com/lamprabit/karotx/internal/conn"
+	"github.com/lamprabit/karotx/internal/secrets"
 	"github.com/lamprabit/karotx/internal/server"
 	"github.com/lamprabit/karotx/internal/state"
 	"github.com/lamprabit/karotx/web"
@@ -51,6 +52,10 @@ func run() error {
 	if filepath.Ext(*statePath) == "" {
 		*statePath += ".kxs"
 	}
+	// Without an OS keychain (WSL, servers, CI), keys go to a 0600 file beside the workspace.
+	if abs, err := filepath.Abs(*statePath); err == nil {
+		secrets.UseFileIn(filepath.Dir(abs))
+	}
 	store, err := state.Open(*statePath)
 	if err != nil {
 		return err
@@ -78,6 +83,9 @@ func run() error {
 
 	url := fmt.Sprintf("http://localhost:%d", *port)
 	fmt.Printf("\n  KarotX %s\n\n  UI:        %s\n  Workspace: %s\n\n", version, url, store.Path())
+	if secrets.UsingFile() {
+		fmt.Printf("  No OS keychain here: keys are kept in %s (readable only by you).\n\n", filepath.Join(filepath.Dir(store.Path()), secrets.FileName))
+	}
 	if !authn.Enabled() && !isLoopback(*host) {
 		fmt.Printf("  ⚠ Listening on %s without a password. Anyone on your network\n    can reach your databases. Set one in Settings → Security.\n\n", *host)
 	}
